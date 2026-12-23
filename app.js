@@ -193,7 +193,7 @@
 
         'step.bundle': '4 · Bundle discount & tiers',
         'f.discountLabel': 'Bundle discount',
-        'f.discountUnit': '% off',
+        'f.discountUnit': 'off',
         'f.discPreview': '{list} → {bundle}',
         'f.goodTier': 'Good tier — single product',
         'f.betterTier': 'Better tier — single product',
@@ -501,7 +501,7 @@
 
         'step.bundle': '4 · 번들 할인 및 3단',
         'f.discountLabel': '번들 할인율',
-        'f.discountUnit': '% 할인',
+        'f.discountUnit': '할인',
         'f.discPreview': '{list} → {bundle}',
         'f.goodTier': 'Good 단계 — 단품 하나',
         'f.betterTier': 'Better 단계 — 단품 하나',
@@ -923,7 +923,8 @@
   }
 
   function bundleCalc() {
-    var items = state.products.filter(function (p) { return p.inBundle; });
+    var ticked = state.products.filter(function (p) { return p.inBundle; });
+    var items = ticked.filter(function (p) { return num(p.price) > 0; });
     var listTotal = 0;
     items.forEach(function (p) { listTotal += Math.max(0, num(p.price)); });
     var discount = clamp(num(state.discountPct), 0, 70);
@@ -933,8 +934,8 @@
 
     var issue = null;
     if (!state.products.length) issue = 'noProducts';
-    else if (!items.length) issue = 'noBundle';
-    else if (listTotal <= 0) issue = 'noProducts';
+    else if (!ticked.length) issue = 'noBundle';
+    else if (!items.length) issue = 'noProducts';
     else if (!m.valid) issue = 'low';
 
     return {
