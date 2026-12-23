@@ -1,0 +1,8 @@
+# robots.txt — Tool 10 2027 Bundle Pricing Lab: 3-Tier Pricing & Bundle Discount Calculator
+# (served at /bundle-pricing-lab/robots.txt)
+# Crawlers read the host-level file at https://aniag8043-debug.github.io/robots.txt for this host;
+# this copy documents the tool's own sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://aniag8043-debug.github.io/bundle-pricing-lab/sitemap.xml
